@@ -5,7 +5,7 @@ My solutions to [Advent of Code 2026](https://adventofcode.com/2026). This is my
 | Day | Part 1 | Part 2 | Language | Comments |
 |-----|--------|--------|----------|----------|
 |  1  | ✅     | ✅     | Python   |          |
-|  2  |  |  |  |  |
+|  2  | ✅     | ✅     | Python   | Nice modular arithmetic problem in disguise |
 |  3  |  |  |  |  |
 |  4  |  |  |  |  |
 |  5  |  |  |  |  |
