@@ -15,4 +15,4 @@ My solutions to [Advent of Code 2026](https://adventofcode.com/2026). This is my
 |  9  |  |  |  |  |
 | 10  |  |  |  |  |
 | 11  |  |  |  |  |
-| 12  |  |  |  |  |
+| 12  | ❌     |       | Python   | Solved the mundane room mazes, but still need to combine them to solve the recursive ones |
