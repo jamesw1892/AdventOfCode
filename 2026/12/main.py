@@ -1,3 +1,11 @@
+"""
+This solution assumes that building up the solutions by only retaining the
+shortest path from each compass point to each other compass point will always
+yield the shortest path overall. I.e. that it's never the case that it's best to
+choose a longer path in one sub-problem in order to get a shorter path overall.
+I haven't thought hard enough about how to prove or disprove this.
+"""
+
 from collections.abc import Iterator
 import logging
 import re
@@ -48,9 +56,104 @@ class Grid:
         return list(filter(lambda coords: self.are_coordinates_on_grid(coords[0], coords[1]), indices))
 
 
-class RecursiveRoom:
-    def __init__(self, string: str) -> None:
-        self.string: str = string
+    def in_direction(self, y: int, x: int, compass_direction: str) -> tuple[int, int] | None:
+        """
+        Given a compass point in "NESW", return the position in that direction
+        from pos if such a position is on the grid, otherwise None.
+        """
+        poses: dict[str, tuple[int, int]] = {
+            "N": (y-1, x),
+            "W": (y, x-1),
+            "S": (y+1, x),
+            "E": (y, x+1),
+        }
+        if compass_direction not in poses:
+            raise ValueError(f"Invalid compass point '%s'", compass_direction)
+
+        pos: tuple[int, int] = poses[compass_direction]
+
+        if self.are_coordinates_on_grid(*pos):
+            return pos
+
+        return None
+
+def invert_compass(compass: str) -> str:
+    inverses: dict[str, str] = {
+        "N": "S",
+        "S": "N",
+        "W": "E",
+        "E": "W",
+    }
+    if compass not in inverses:
+        raise ValueError(f"Invalid compass point '%s'", compass)
+    return inverses[compass]
+
+
+class RecursiveRoom(Grid):
+
+    def explore(self, start_compass: str, incoming_compass: str, pos: tuple[int, int], seen: set[tuple[int, int]], mundane_shortest_paths: dict[str, dict[str, dict[str, int]]]) -> dict[str, int]:
+
+        y, x = pos
+        title: str = self.at(pos)
+        logger.debug("Exploring recursive room %s from %s, seen %s", title, pos, seen)
+
+        # The current recursive room we're exploring, has exists at these
+        # directions with these corresponding shortest paths
+        shortest_paths_from_here: dict[str, int] = mundane_shortest_paths[title][incoming_compass]
+
+        results: dict[str, int] = dict()
+
+        for outgoing_compass, distance in shortest_paths_from_here.items():
+            next_pos: tuple[int, int] | None = self.in_direction(y, x, outgoing_compass)
+            if next_pos is None:
+
+                # If we have exited the same side we came in then we don't care
+                if outgoing_compass == start_compass:
+                    continue
+
+                # Otherwise we mark this as a base case
+                result: dict[str, int] = {outgoing_compass: distance}
+
+            # if we haven't exited, we make the recursive call and add this
+            # distance + 1 to all results (+1 for going between rooms)
+            else:
+                result: dict[str, int] = self.explore(
+                    start_compass,
+                    invert_compass(outgoing_compass),
+                    next_pos,
+                    seen | {pos},
+                    mundane_shortest_paths,
+                )
+                for k in result:
+                    result[k] += distance + 1
+
+            # Merge results by taking min
+            for k, v in result.items():
+                if k in results:
+                    results[k] = min(results[k], v)
+                else:
+                    results[k] = v
+
+        return results
+
+    def solve(self, mundane_shortest_paths: dict[str, dict[str, dict[str, int]]]):
+        """
+        Given the shortest paths possible for each mundane room (dict with key
+        for each mundane room's title and value equal to the shortest paths in
+        it - str start compass point -> str end compass point -> int shortest)
+        """
+
+        for x in range(self.height):
+            west_results: dict[str, int] = self.explore("W", "W", (0, x), set(), mundane_shortest_paths)
+            east_results: dict[str, int] = self.explore("E", "E", (self.width - 1, x), set(), mundane_shortest_paths)
+
+        for y in range(self.width):
+            north_results: dict[str, int] = self.explore("N", "N", (y, 0), set(), mundane_shortest_paths)
+            south_results: dict[str, int] = self.explore("S", "S", (y, self.height - 1), set(), mundane_shortest_paths)
+
+        # !! How do you know which exit got you the shortest path? They might not line up?!
+
+        return None
 
 
 class MundaneRoom(Grid):
@@ -135,6 +238,7 @@ class MundaneRoom(Grid):
         logger.info("Shortest paths: %s", shortest_paths)
         return shortest_paths
 
+
 def read_rooms(filename: str) -> dict[str, tuple[RecursiveRoom, MundaneRoom]]:
 
     recursive_pattern: str = r"(\w+\n)+"
@@ -164,6 +268,7 @@ def run_part1(filename: str) -> None:
         recursive_room, mundane_room = rooms_tuple
         logger.info("Mundane room grid for %s: %s", title, mundane_room.grid)
         mundane_room.calc_shortest_paths()
+
 
 def run_part2(filename: str) -> None:
     pass

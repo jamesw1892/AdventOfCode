@@ -15,4 +15,4 @@ My solutions to [Advent of Code 2026](https://adventofcode.com/2026). This is my
 |  9  |  |  |  |  |
 | 10  |  |  |  |  |
 | 11  |  |  |  |  |
-| 12  | ❌     |       | Python   | Solved the mundane room mazes, but still need to combine them to solve the recursive ones |
+| 12  | ❌     |       | Python   | Solved the mundane room mazes. Implemented a solution to solve recursive room mazes but it doesn't record which exit was used and I think we need to record this otherwise we don't know if they line up - store all combinations of entrances and exits and adjust with linear equation as recurse? |
