@@ -6,7 +6,7 @@ My solutions to [Advent of Code 2026](https://adventofcode.com/2026). This is my
 |-----|--------|--------|----------|----------|
 |  1  | ✅     | ✅     | Python   |          |
 |  2  | ✅     | ✅     | Python   | Nice modular arithmetic problem in disguise |
-|  3  |  |  |  |  |
+|  3  | ✅     | ✅     | Python   | Tricky grid problem |
 |  4  |  |  |  |  |
 |  5  |  |  |  |  |
 |  6  |  |  |  |  |
