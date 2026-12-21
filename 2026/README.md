@@ -8,7 +8,7 @@ My solutions to [Advent of Code 2026](https://adventofcode.com/2026). This is my
 |  2  | ✅     | ✅     | Python   | Nice modular arithmetic problem in disguise |
 |  3  | ✅     | ✅     | Python   | Tricky grid problem |
 |  4  | ✅     | ✅     | Python   | Nice problem. I *think* this is the most efficient solution - I don't think you can improve upon trying every possible length of instructions. |
-|  5  |  |  |  |  |
+|  5  | ✅     | ❌     | Python   | Part 1 is just itertools.product(repeat=3) but part 2 can be infinite, not just max out at the number of buttons (and even that would be too slow) so we need a more efficient solution. |
 |  6  |  |  |  |  |
 |  7  |  |  |  |  |
 |  8  |  |  |  |  |
