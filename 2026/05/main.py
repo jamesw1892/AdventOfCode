@@ -7,6 +7,43 @@ logging.basicConfig(level=logging.WARNING)
 logger: logging.Logger = logging.getLogger(__name__)
 
 
+def operate(button: str, accumulator: str) -> str:
+    """
+    Return the given accumulator after changing it according to the given button
+    """
+
+    # [bksp]
+    if button == "bksp":
+        accumulator = accumulator[:-1]
+        if accumulator == "":
+            accumulator = "0"
+
+    # [oct]
+    elif button == "oct":
+        accumulator = oct(int(accumulator))[2:]  # remove '0o' prefix
+
+    # [A->B]
+    elif "->" in button:
+        before, after = button.split("->")
+        accumulator = accumulator.replace(before, after)
+
+    # [*A]
+    elif button.startswith("*"):
+        accumulator = str(int(accumulator) * int(button[1:]))
+
+    # [/A]
+    elif button.startswith("/"):
+        accumulator = str(int(accumulator) // int(button[1:]))
+
+    # [A]
+    elif accumulator == "0":
+        accumulator = button
+    else:
+        accumulator += button
+
+    return accumulator
+
+
 def run_part1(filename: str) -> None:
 
     with open(filename) as f:
@@ -18,34 +55,7 @@ def run_part1(filename: str) -> None:
         accumulator: str = "0"
         for button in buttons_order:
 
-            # [bksp]
-            if button == "bksp":
-                accumulator = accumulator[:-1]
-                if accumulator == "":
-                    accumulator = "0"
-
-            # [oct]
-            elif button == "oct":
-                accumulator = oct(int(accumulator))[2:]  # remove '0o' prefix
-
-            # [A->B]
-            elif "->" in button:
-                before, after = button.split("->")
-                accumulator = accumulator.replace(before, after)
-
-            # [*A]
-            elif button.startswith("*"):
-                accumulator = str(int(accumulator) * int(button[1:]))
-
-            # [/A]
-            elif button.startswith("/"):
-                accumulator = str(int(accumulator) // int(button[1:]))
-
-            # [A]
-            elif accumulator == "0":
-                accumulator = button
-            else:
-                accumulator += button
+            accumulator = operate(button, accumulator)
 
             logger.debug("Button [%s] gives %s", button, accumulator)
 
