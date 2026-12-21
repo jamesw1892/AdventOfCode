@@ -7,7 +7,7 @@ My solutions to [Advent of Code 2026](https://adventofcode.com/2026). This is my
 |  1  | ✅     | ✅     | Python   |          |
 |  2  | ✅     | ✅     | Python   | Nice modular arithmetic problem in disguise |
 |  3  | ✅     | ✅     | Python   | Tricky grid problem |
-|  4  |  |  |  |  |
+|  4  | ✅     | ✅     | Python   | Nice problem. I *think* this is the most efficient solution - I don't think you can improve upon trying every possible length of instructions. |
 |  5  |  |  |  |  |
 |  6  |  |  |  |  |
 |  7  |  |  |  |  |
